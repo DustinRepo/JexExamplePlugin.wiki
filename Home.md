@@ -3,7 +3,7 @@
 ## Getting Started
 ### Downloading Jex Client Dev Jar
 To get started, we will need to download Jex and build it to get a development jar to ensure you are compatible with the latest version. 
-1. Download Jex Client `https://github.com/DustinRepo/JexClient.git`
+1. Download Jex Client `git clone https://github.com/DustinRepo/JexClient.git`
 2. Open the Jex Client folder and run `./gradlew build`
 3. Find the file `build/libs/jex-plugin-dev.jar` in the JexClient folder and save it for later
 
