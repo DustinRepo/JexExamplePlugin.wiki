@@ -34,7 +34,6 @@ import me.dustin.jex.feature.option.annotate.Op;
 import me.dustin.jex.feature.option.annotate.OpChild;
 import org.lwjgl.glfw.GLFW;
 
-//if you don't specify name, it will just use the name of the class
 @Feature.Manifest(name = "Example", category = Feature.Category.MISC, description = "Example", key = GLFW.GLFW_KEY_K)
 public class ExampleFeature extends Feature {
 
@@ -70,7 +69,6 @@ import me.dustin.jex.feature.option.annotate.OpChild;
 import me.dustin.jex.helper.misc.Wrapper;
 import org.lwjgl.glfw.GLFW;
 
-//if you don't specify name, it will just use the name of the class
 @Feature.Manifest(name = "Example", category = Feature.Category.MISC, description = "Example", key = GLFW.GLFW_KEY_K)
 public class ExampleFeature extends Feature {
 
