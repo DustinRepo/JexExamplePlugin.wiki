@@ -14,4 +14,4 @@ To get started, we will need to download Jex and build it to get a development j
 4. Wait for it to load. If you don't have a run configuration go to `File -> Close Project` and re-open the project.
 5. Run `Minecraft Client` run configuration
 
-You now have a working Jex Plugin project
+You should now have a working Jex Plugin project
