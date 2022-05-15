@@ -1,0 +1,41 @@
+# Creating a command
+Jex uses [Brigadier](https://github.com/Mojang/brigadier) for commands.
+
+To create a command instance, create a new class that extends `me.dustin.jex.feature.command.core.Command`.
+This should make you create a method called `registerCommand`, and is where you would build the command.
+
+To mark the command, use the annotation `me.dustin.jex.feature.command.core.annotate.Cmd`
+By default, only two values are needed in the annotation. 
+1. `Name`: The name of the command, or what the user would type to call it
+2. `Description`: The description of the command
+
+There are also optional values you can set
+
+3. `Syntax`: How to use the command
+4. `Alias`: An array of aliases that can also be used to call the command
+
+Here's an example
+```
+package me.dustin.example.feature;
+
+import com.mojang.brigadier.context.CommandContext;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import me.dustin.example.ExamplePlugin;
+import me.dustin.jex.feature.command.core.Command;
+import me.dustin.jex.feature.command.core.annotate.Cmd;
+import net.fabricmc.fabric.api.client.command.v1.FabricClientCommandSource;
+
+@Cmd(name = "example", description = "Example command", syntax = ".example", alias = "ex")
+public class ExampleCommand extends Command {
+    @Override
+    public void registerCommand() {
+        dispatcher.register(literal(this.name).executes(this));
+    }
+
+    @Override
+    public int run(CommandContext<FabricClientCommandSource> context) throws CommandSyntaxException {
+        ExamplePlugin.getLogger().info("Hello world!");
+        return 1;
+    }
+}
+```
