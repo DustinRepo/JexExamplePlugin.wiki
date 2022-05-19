@@ -1,8 +1,15 @@
+# Custom Categories
+Jex supports adding custom categories with your plugins. To create a new category, make an instance of `me.dustin.jex.feature.mod.core.Category` using the name of the category, and the color you wish for it to display with. Example:
+```
+public static final Category EXAMPLE = new Category("Example", 0xff00ff00);
+```
+
 # Creating a module
 To create a new module, create a class that extends `me.dustin.feature.mod.core.Feature`
 
-To mark the module, use the annotation `Manifest` in `me.dustin.feature.mod.core.Feature`
-By default, only two values are needed in the annotation. 
+There are multiple constructors for many ways to set up a mod.
+
+By default, only two values are needed in the constructor. 
 1. `Category`: The category of the module
 2. `Description`: The description of the module
 
@@ -11,14 +18,18 @@ There are also optional values you can set
 3. `Key`: The keybind of the module. use GLFW.GLFW_KEY_key_name.
 4. `Name`: The name of the module. If not set, it will be automatically set to the name of the class
 5. `Enabled`: Whether or not the module is enabled by default
+5. `Visible`: Whether or not the module is visible by default
 
 Your code should look something like this
 ```
 import me.dustin.jex.feature.mod.core.Feature;
 import org.lwjgl.glfw.GLFW;
 
-@Feature.Manifest(name = "Example", category = Feature.Category.MISC, description = "Example", key = GLFW.GLFW_KEY_K)
 public class ExampleFeature extends Feature {
+
+    public ExampleFeature() {
+        super(ExamplePlugin.EXAMPLE, "An example mod.");
+    }
 
 }
 ```
