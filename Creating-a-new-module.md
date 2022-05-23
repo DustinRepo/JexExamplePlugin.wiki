@@ -90,7 +90,7 @@ public class ExampleFeature extends Feature {
             .max(5000)
             .inc(500)
             .parent(exampleModeProperty)
-            .depends(parent -> parent.value() == ExampleMode.ONE)
+            .depends(parent -> parent.value() == Mode.ONE)
             .build();
 
     public ExampleFeature() {
