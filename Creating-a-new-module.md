@@ -35,8 +35,9 @@ public class ExampleFeature extends Feature {
 ```
 
 ## Adding Options
-Jex Options are very simple and easy to use. To create one, use the `me.dustin.jex.feature.option.annotate.Op` above a field.
-To create an option inside of another option use `me.dustin.jex.feature.option.annotate.ChildOp` and set the `parent` value to the name of the parent. 
+Jex's option system uses [generic typing](https://docs.oracle.com/javase/tutorial/java/generics/types.html), allowing you to specify any underlying type for the option. Create a new `me.dustin.jex.feature.property.Property` instance using the PropertyBuilder class nested inside of that class.
+
+You can also nest options inside of eachother, using the `parent` method in PropertyBuilder to specify a parent property, and optionally using `depends` method to decide when it should be visible in the gui
 
 Here are some examples
 ```
@@ -45,19 +46,56 @@ import me.dustin.jex.feature.option.annotate.Op;
 import me.dustin.jex.feature.option.annotate.OpChild;
 import org.lwjgl.glfw.GLFW;
 
-@Feature.Manifest(name = "Example", category = Feature.Category.MISC, description = "Example", key = GLFW.GLFW_KEY_K)
 public class ExampleFeature extends Feature {
 
-    @Op(name = "Example Boolean")
-    public boolean exampleBoolean;
-    @OpChild(name = "Example Boolean Child", parent = "Example Boolean")
-    public boolean exampleBooleanChild;
-    @Op(name = "Example Float", min = 1, max = 5, inc = 0.5f)
-    public float exampleFloat;
-    @Op(name = "Example Int", min = 5, max = 20, inc = 5)
-    public int exampleInt;
-    @Op(name = "Example Mode", all = {"One", "Two"})
-    public String exampleMode = "One";
+    public final Property<Mode> exampleModeProperty = new Property.PropertyBuilder<Mode>(this.getClass())
+            .name("Example Mode")
+            .value(Mode.ONE)
+            .build();
+
+    public final Property<Color> exampleColorProperty = new Property.PropertyBuilder<Color>(this.getClass())
+            .name("Example Color")
+            .value(new Color(255, 0, 255))
+            .build();
+
+    public final Property<Boolean> exampleBooleanProperty = new Property.PropertyBuilder<Boolean>(this.getClass())
+            .name("Example Boolean")
+            .value(true)
+            .build();
+
+    public final Property<Double> exampleDouble = new Property.PropertyBuilder<Double>(this.getClass())
+            .name("Example Double")
+            .value(2.5)
+            .min(1)
+            .max(5)
+            .inc(0.5f)
+            .build();
+
+    public final Property<Float> exampleFloat = new Property.PropertyBuilder<Float>(this.getClass())
+            .name("Example Float")
+            .value(2.5f)
+            .max(5)
+            .build();
+
+    public final Property<Integer> exampleInt = new Property.PropertyBuilder<Integer>(this.getClass())
+            .name("Example Int")
+            .value(2)
+            .max(5)
+            .build();
+
+    public final Property<Long> exampleLong = new Property.PropertyBuilder<Long>(this.getClass())
+            .name("Example Long")
+            .value(1000L)
+            .min(500)
+            .max(5000)
+            .inc(500)
+            .parent(exampleBooleanProperty)
+            .depends(parent -> (boolean) parent.value())
+            .build();
+
+    public ExampleFeature() {
+        super(ExamplePlugin.EXAMPLE, "An example mod.");
+    }
 }
 ```
 ## Adding Events
@@ -80,19 +118,56 @@ import me.dustin.jex.feature.option.annotate.OpChild;
 import me.dustin.jex.helper.misc.Wrapper;
 import org.lwjgl.glfw.GLFW;
 
-@Feature.Manifest(name = "Example", category = Feature.Category.MISC, description = "Example", key = GLFW.GLFW_KEY_K)
 public class ExampleFeature extends Feature {
 
-    @Op(name = "Example Boolean")
-    public boolean exampleBoolean;
-    @OpChild(name = "Example Boolean Child", parent = "Example Boolean")
-    public boolean exampleBooleanChild;
-    @Op(name = "Example Float", min = 1, max = 5, inc = 0.5f)
-    public float exampleFloat;
-    @Op(name = "Example Int", min = 5, max = 20, inc = 5)
-    public int exampleInt;
-    @Op(name = "Example Mode", all = {"One", "Two"})
-    public String exampleMode = "One";
+    public final Property<Mode> exampleModeProperty = new Property.PropertyBuilder<Mode>(this.getClass())
+            .name("Example Mode")
+            .value(Mode.ONE)
+            .build();
+
+    public final Property<Color> exampleColorProperty = new Property.PropertyBuilder<Color>(this.getClass())
+            .name("Example Color")
+            .value(new Color(255, 0, 255))
+            .build();
+
+    public final Property<Boolean> exampleBooleanProperty = new Property.PropertyBuilder<Boolean>(this.getClass())
+            .name("Example Boolean")
+            .value(true)
+            .build();
+
+    public final Property<Double> exampleDouble = new Property.PropertyBuilder<Double>(this.getClass())
+            .name("Example Double")
+            .value(2.5)
+            .min(1)
+            .max(5)
+            .inc(0.5f)
+            .build();
+
+    public final Property<Float> exampleFloat = new Property.PropertyBuilder<Float>(this.getClass())
+            .name("Example Float")
+            .value(2.5f)
+            .max(5)
+            .build();
+
+    public final Property<Integer> exampleInt = new Property.PropertyBuilder<Integer>(this.getClass())
+            .name("Example Int")
+            .value(2)
+            .max(5)
+            .build();
+
+    public final Property<Long> exampleLong = new Property.PropertyBuilder<Long>(this.getClass())
+            .name("Example Long")
+            .value(1000L)
+            .min(500)
+            .max(5000)
+            .inc(500)
+            .parent(exampleBooleanProperty)
+            .depends(parent -> (boolean) parent.value())
+            .build();
+
+    public ExampleFeature() {
+        super(ExamplePlugin.EXAMPLE, "An example mod.");
+    }
 
     @EventPointer
     private final EventListener<EventJoinWorld> eventJoinWorldEventListener = new EventListener<>(eventJoinWorld -> {
