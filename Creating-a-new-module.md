@@ -47,7 +47,7 @@ import me.dustin.jex.feature.option.annotate.OpChild;
 import org.lwjgl.glfw.GLFW;
 
 public class ExampleFeature extends Feature {
-
+    //Mode is an enum
     public final Property<Mode> exampleModeProperty = new Property.PropertyBuilder<Mode>(this.getClass())
             .name("Example Mode")
             .value(Mode.ONE)
