@@ -161,8 +161,8 @@ public class ExampleFeature extends Feature {
             .min(500)
             .max(5000)
             .inc(500)
-            .parent(exampleBooleanProperty)
-            .depends(parent -> (boolean) parent.value())
+            .parent(exampleModeProperty)
+            .depends(parent -> parent.value() == Mode.ONE)
             .build();
 
     public ExampleFeature() {
