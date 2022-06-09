@@ -1,4 +1,3 @@
-# Creating a command
 Jex uses [Brigadier](https://github.com/Mojang/brigadier) for commands.
 
 To create a command instance, create a new class that extends `me.dustin.jex.feature.command.core.Command`.
