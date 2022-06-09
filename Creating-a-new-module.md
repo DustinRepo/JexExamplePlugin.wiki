@@ -1,5 +1,5 @@
 # Custom Categories
-Jex supports adding custom categories with your plugins. To create a new category, make an instance of `me.dustin.jex.feature.mod.core.Category` using the name of the category, and the color you wish for it to display with. Example:
+Jex supports adding custom categories with your plugins. To create a new category, make an instance of `me.dustin.jex.feature.mod.core.Category` using the name of the category, and the color you wish for it to display with. Creating a new instance automatically adds it to the list of categories. Example:
 ```
 public static final Category EXAMPLE = new Category("Example", 0xff00ff00);
 ```
