@@ -28,7 +28,7 @@ import net.fabricmc.fabric.api.client.command.v1.FabricClientCommandSource;
 @Cmd(name = "example", description = "Example command", syntax = ".example", alias = "ex")
 public class ExampleCommand extends Command {
     @Override
-    public void registerCommand() {
+    public void registerCommand(CommandDispatcher<FabricClientCommandSource> dispatcher, CommandRegistryAccess commandRegistryAccess) {
         CommandNode<FabricClientCommandSource> node = dispatcher.register(literal(this.name).executes(this));
         for (String alias : getAlias()) {
             dispatcher.register(literal(alias).redirect(node));
